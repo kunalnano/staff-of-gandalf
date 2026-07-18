@@ -1,0 +1,169 @@
+{
+  "target": "192.168.4.0/22",
+  "timestamp": "2026-02-04T23:05:31.263558",
+  "timing_mode": "default",
+  "illuminate_results": [
+    {
+      "ip_address": "192.168.4.1",
+      "hostname": null,
+      "status": "up",
+      "mac_address": null
+    },
+    {
+      "ip_address": "192.168.7.199",
+      "hostname": null,
+      "status": "up",
+      "mac_address": null
+    },
+    {
+      "ip_address": "192.168.7.225",
+      "hostname": null,
+      "status": "up",
+      "mac_address": null
+    }
+  ],
+  "shadowfax_results": {
+    "192.168.4.1": [
+      {
+        "port": 53,
+        "protocol": "tcp",
+        "state": "open",
+        "service": "domain",
+        "product": "",
+        "version": ""
+      },
+      {
+        "port": 80,
+        "protocol": "tcp",
+        "state": "open",
+        "service": "http",
+        "product": "Golang net/http server",
+        "version": ""
+      },
+      {
+        "port": 1900,
+        "protocol": "tcp",
+        "state": "open",
+        "service": "upnp"
+      }
+    ],
+    "192.168.7.199": [
+      {
+        "port": 5000,
+        "protocol": "tcp",
+        "state": "open",
+        "service": "upnp"
+      },
+      {
+        "port": 49152,
+        "protocol": "tcp",
+        "state": "open",
+        "service": ""
+      }
+    ],
+    "192.168.7.225": [
+      {
+        "port": 5000,
+        "protocol": "tcp",
+        "state": "open",
+        "service": "upnp"
+      },
+      {
+        "port": 49152,
+        "protocol": "tcp",
+        "state": "open",
+        "service": ""
+      }
+    ]
+  },
+  "delve_results": {
+    "192.168.4.1": {
+      "hostname": null,
+      "ports": [
+        {
+          "port": 53,
+          "protocol": "tcp",
+          "state": "open",
+          "service": "domain",
+          "product": "",
+          "version": "",
+          "extrainfo": "generic dns response: REFUSED",
+          "scripts": {
+            "dns-nsid": "\n  id.server: SAT",
+            "fingerprint-strings": "\n  DNSVersionBindReqTCP: \n    version\n    bind"
+          }
+        },
+        {
+          "port": 80,
+          "protocol": "tcp",
+          "state": "open",
+          "service": "http",
+          "product": "Golang net/http server",
+          "version": "",
+          "extrainfo": "",
+          "scripts": {
+            "fingerprint-strings": "\n  FourOhFourRequest, GetRequest: \n    HTTP/1.0 303 See Other\n    Content-Type: text/html; charset=utf-8\n    Location: https://blocked.eero.com\n    Date: Thu, 05 Feb 2026 05:06:33 GMT\n    Content-Length: 51\n    href=\"https://blocked.eero.com\">See Other</a>.\n  GenericLines, Help, LPDString, RTSPRequest, SIPOptions, SSLSessionReq, Socks5: \n    HTTP/1.1 400 Bad Request\n    Content-Type: text/plain; charset=utf-8\n    Connection: close\n    Request\n  HTTPOptions: \n    HTTP/1.0 303 See Other\n    Location: https://blocked.eero.com\n    Date: Thu, 05 Feb 2026 05:06:33 GMT\n    Content-Length: 0\n  OfficeScan: \n    HTTP/1.1 400 Bad Request: missing required Host header\n    Content-Type: text/plain; charset=utf-8\n    Connection: close\n    Request: missing required Host header",
+            "http-title": "Did not follow redirect to https://blocked.eero.com"
+          }
+        }
+      ],
+      "os": [],
+      "scripts": {}
+    },
+    "192.168.7.199": {
+      "hostname": null,
+      "ports": [],
+      "os": [],
+      "scripts": {}
+    },
+    "192.168.7.225": {
+      "hostname": null,
+      "ports": [],
+      "os": [],
+      "scripts": {}
+    }
+  },
+  "scry_results": null,
+  "findings": [
+    {
+      "severity": "warning",
+      "title": "Service Requires Attention: HTTP",
+      "description": "Port 80 (HTTP) is open. Unencrypted web traffic",
+      "port": 80,
+      "host": "192.168.4.1",
+      "recommendation": "Review the necessity of exposing port 80 and ensure proper security controls."
+    },
+    {
+      "severity": "warning",
+      "title": "Service Requires Attention: UPnP/SSDP",
+      "description": "Port 1900 (UPnP/SSDP) is open. Universal Plug and Play - allows automatic port forwarding",
+      "port": 1900,
+      "host": "192.168.4.1",
+      "recommendation": "Review the necessity of exposing port 1900 and ensure proper security controls."
+    },
+    {
+      "severity": "warning",
+      "title": "Unencrypted HTTP Service",
+      "description": "HTTP service on port 80 transmits data without encryption.",
+      "port": 80,
+      "host": "192.168.4.1",
+      "recommendation": "Redirect HTTP to HTTPS and enable TLS encryption."
+    },
+    {
+      "severity": "warning",
+      "title": "UPnP Service Active",
+      "description": "UPnP (port 1900) is enabled on 192.168.4.1. UPnP allows any device on the network to automatically create port forwarding rules, which malware can exploit to expose internal services to the internet.",
+      "port": 1900,
+      "host": "192.168.4.1",
+      "recommendation": "Disable UPnP on your router unless specifically needed. Manually configure port forwarding rules instead."
+    },
+    {
+      "severity": "warning",
+      "title": "Router Admin Interface Over HTTP",
+      "description": "The gateway at 192.168.4.1 serves its admin interface over unencrypted HTTP (port 80) with no HTTPS alternative (443) detected. Admin credentials could be intercepted on the local network.",
+      "port": 80,
+      "host": "192.168.4.1",
+      "recommendation": "Check if your router supports HTTPS admin access and enable it. Consider updating router firmware for TLS support."
+    }
+  ]
+}
